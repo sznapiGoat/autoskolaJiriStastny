@@ -16,7 +16,6 @@
   <link rel="preload" href="./fonts/rP2Hp2ywxg089UriCZOIHQ-sub.woff2"                                            as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/rP2Hp2ywxg089UriCZ2IHSeH-sub.woff2"                                          as="font" type="font/woff2" crossorigin>
   <style>
-    /* Self-hosted fonts — no external network dependency */
     @font-face {
       font-family: 'DM Sans';
       font-style: normal;
@@ -66,25 +65,6 @@
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:       #0C1A2B;
-      --navy-deep:  #060f1c;
-      --navy-mid:   #162234;
-      --navy-light: #1e3050;
-      --yellow:     #F0B429;
-      --yellow-hi:  #F5C842;
-      --white:      #ffffff;
-      --cream:      #F9F6F1;
-      --muted:      #586070;
-      --border:     rgba(255,255,255,0.08);
-      --r:          12px;
-      --shadow-sm:  0 2px 8px rgba(0,0,0,.06);
-      --shadow-md:  0 8px 32px rgba(0,0,0,.12);
-    }
-
-    /* Size-adjusted fallbacks reduce CLS when web fonts swap in */
     @font-face {
       font-family: 'Fraunces-fallback';
       src: local('Georgia');
@@ -102,6 +82,23 @@
       line-gap-override: normal;
     }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0C1A2B;
+      --navy-deep:  #060f1c;
+      --navy-mid:   #162234;
+      --navy-light: #1e3050;
+      --yellow:     #F0B429;
+      --yellow-hi:  #F5C842;
+      --amber:      #8C6400;
+      --white:      #ffffff;
+      --cream:      #F9F6F1;
+      --muted:      #586070;
+      --r:          12px;
+      --shadow-md:  0 8px 32px rgba(0,0,0,.12);
+    }
+
     html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
@@ -116,39 +113,11 @@
 
     .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
 
-    .label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      margin-bottom: .875rem;
-    }
-    .label::before {
-      content: '';
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--yellow);
-      flex-shrink: 0;
-    }
-    /* On light backgrounds, labels need a darker amber to pass contrast */
-    #about .label, #services .label, #documents .label, #reviews .label {
-      color: #8C6400;
-    }
-    #about .label::before, #services .label::before,
-    #documents .label::before, #reviews .label::before {
-      background: #8C6400;
-    }
-
     /* ── NAV ── */
     #nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       padding: 1.25rem 0;
-      transition: background .3s, padding .3s, box-shadow .3s;
+      transition: background .3s, box-shadow .3s;
     }
     #nav.scrolled {
       background: var(--navy-deep);
@@ -179,7 +148,7 @@
       display: none; flex-direction: column; gap: 5px;
       background: none; border: none; cursor: pointer; padding: 4px;
     }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all .3s; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: transform .3s, opacity .3s; }
     .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.active span:nth-child(2) { opacity: 0; }
     .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -243,9 +212,9 @@
     .badge-dot {
       width: 7px; height: 7px; background: var(--yellow);
       border-radius: 50%; flex-shrink: 0;
-      animation: pulse 2s ease infinite;
+      animation: pulse 2.5s ease infinite;
     }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.8)} }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
 
     .hero-title {
       font-size: clamp(2.75rem, 7.5vw, 5.75rem);
@@ -271,7 +240,8 @@
       padding: .875rem 1.75rem; border-radius: 8px;
       font-size: .9375rem; font-weight: 600;
       text-decoration: none; cursor: pointer; border: none;
-      transition: all .2s; white-space: nowrap;
+      transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+      white-space: nowrap;
     }
     .btn-primary { background: var(--yellow); color: var(--navy); }
     .btn-primary:hover {
@@ -287,39 +257,34 @@
       background: rgba(255,255,255,.05);
     }
 
-    .hero-stats {
-      display: flex; gap: 3.5rem; flex-wrap: wrap;
-      margin-top: 5rem; padding-top: 2.5rem;
-      border-top: 1px solid rgba(255,255,255,.1);
+    /* Three key facts, understated */
+    .hero-facts {
+      display: flex; gap: 3rem; flex-wrap: wrap;
+      margin-top: 5rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.08);
       animation: fadeUp .65s ease .4s both;
     }
-    .stat-val {
-      font-family: 'Fraunces', 'Fraunces-fallback', serif; font-size: 2.75rem;
-      font-weight: 700; color: var(--yellow); line-height: 1;
+    .fact {
+      display: flex; align-items: baseline; gap: .5rem;
     }
-    .stat-lab { font-size: .8125rem; color: rgba(255,255,255,.45); margin-top: .25rem; }
+    .fact-val {
+      font-family: 'Fraunces', 'Fraunces-fallback', serif;
+      font-size: 2rem; font-weight: 700; color: var(--yellow); line-height: 1;
+    }
+    .fact-lab { font-size: .8125rem; color: rgba(255,255,255,.4); }
 
     @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
     @keyframes fadeUp   { from{opacity:0;transform:translateY(28px)}  to{opacity:1;transform:translateY(0)} }
 
     /* ── REVEAL ── */
-    .reveal {
-      opacity: 0; transform: translateY(30px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .d1 { transition-delay: .1s; }
-    .d2 { transition-delay: .2s; }
-    .d3 { transition-delay: .3s; }
-    .d4 { transition-delay: .4s; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; }
 
     /* ── SECTIONS ── */
     section { padding: 6rem 0; }
-
-    .sec-hdr { text-align: center; margin-bottom: 3.75rem; }
-    .sec-title { font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -.025em; margin-bottom: .625rem; }
-    .sec-desc { font-size: 1.0625rem; color: var(--muted); max-width: 52ch; margin: 0 auto; }
-    #pricing .sec-desc { color: rgba(255,255,255,.58); }
 
     /* ── ABOUT ── */
     #about { background: var(--cream); }
@@ -338,8 +303,7 @@
       color: rgba(255,255,255,.09); letter-spacing: -.06em; user-select: none;
     }
     .portrait-bar {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 1.5rem;
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem;
       background: linear-gradient(to top, rgba(6,15,28,.9) 0%, transparent 100%);
     }
     .portrait-name {
@@ -353,52 +317,61 @@
       border-radius: 12px; padding: 1.125rem 1.375rem;
       text-align: center; box-shadow: 0 12px 32px rgba(240,180,41,.35);
     }
-    .badge-num  { font-family: 'Fraunces', 'Fraunces-fallback', serif; font-size: 2.75rem; font-weight: 800; line-height: 1; display: block; }
-    .badge-txt  { font-size: .75rem; font-weight: 700; color: rgba(13,26,43,.65); display: block; margin-top: 2px; }
+    .badge-num { font-family: 'Fraunces', 'Fraunces-fallback', serif; font-size: 2.75rem; font-weight: 800; line-height: 1; display: block; }
+    .badge-txt { font-size: .75rem; font-weight: 700; color: rgba(13,26,43,.65); display: block; margin-top: 2px; }
 
     .about-copy h2 { font-size: clamp(2rem, 4vw, 2.875rem); letter-spacing: -.025em; margin-bottom: 1.25rem; }
     .about-copy > p { font-size: 1.0625rem; color: #4a556a; line-height: 1.85; margin-bottom: 1.25rem; }
 
-    .features { list-style: none; margin-top: 1.75rem; display: flex; flex-direction: column; gap: .75rem; }
-    .feature {
-      display: flex; align-items: center; gap: .75rem;
-      font-size: .9375rem; font-weight: 500;
-    }
+    .features { list-style: none; margin-top: 1.75rem; display: flex; flex-direction: column; gap: .625rem; }
+    .feature { display: flex; align-items: center; gap: .75rem; font-size: .9375rem; font-weight: 500; }
     .feat-ico {
-      flex-shrink: 0; width: 28px; height: 28px;
-      background: rgba(240,180,41,.15); border-radius: 6px;
+      flex-shrink: 0; width: 22px; height: 22px;
       display: flex; align-items: center; justify-content: center;
-      color: #b8831a;
+      color: var(--amber);
     }
 
     /* ── SERVICES ── */
     #services { background: var(--white); }
-    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-    .svc-card {
-      background: var(--cream); border-radius: var(--r);
-      padding: 2.25rem; border: 1px solid #ede8e0;
-      position: relative; overflow: hidden;
-      transition: box-shadow .3s, transform .3s;
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap;
     }
-    .svc-card::after {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
-      background: var(--yellow); transform: scaleX(0); transform-origin: left;
-      transition: transform .3s ease;
+    .services-header h2 {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      letter-spacing: -.03em; line-height: 1;
     }
-    .svc-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
-    .svc-card:hover::after { transform: scaleX(1); }
-    .svc-ico {
-      width: 52px; height: 52px; background: var(--navy); border-radius: 11px;
-      display: flex; align-items: center; justify-content: center; margin-bottom: 1.375rem;
+    .services-header p {
+      max-width: 36ch; font-size: .9375rem; color: var(--muted);
+      line-height: 1.7; text-align: right;
     }
-    .svc-ico svg { color: var(--yellow); }
-    .svc-card h3 { font-size: 1.1875rem; margin-bottom: .625rem; letter-spacing: -.015em; }
-    .svc-card p  { color: var(--muted); font-size: .9375rem; line-height: 1.75; }
+
+    .svc-list { border-top: 1px solid #ddd8cf; }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 3rem 1fr auto;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid #ddd8cf;
+      align-items: start;
+      transition: background .2s;
+    }
+    .svc-row:hover { background: var(--cream); margin: 0 -1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+    .svc-num {
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em;
+      color: var(--muted); padding-top: .3rem; font-variant-numeric: tabular-nums;
+    }
+    .svc-body h3 { font-size: 1.25rem; letter-spacing: -.015em; margin-bottom: .375rem; }
+    .svc-body p  { font-size: .9375rem; color: var(--muted); line-height: 1.7; max-width: 55ch; }
+    .svc-tag {
+      font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--amber);
+      padding-top: .3rem; white-space: nowrap;
+    }
 
     /* ── PRICING ── */
     #pricing { background: var(--navy); }
-    #pricing .label, #pricing .sec-title { color: var(--white); }
-    #pricing .sec-desc { color: rgba(255,255,255,.62); }
+    #pricing h2 { color: var(--white); font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -.025em; margin-bottom: 3rem; }
 
     .p-table {
       background: var(--navy-mid); border-radius: var(--r);
@@ -411,13 +384,11 @@
     }
     .p-row:last-child { border-bottom: none; }
     .p-row:hover { background: rgba(255,255,255,.03); }
-    .p-row.hi {
-      background: rgba(240,180,41,.07);
-      border-left: 3px solid var(--yellow);
-    }
-    .p-row.hi:hover { background: rgba(240,180,41,.11); }
+    .p-row.hi { background: rgba(240,180,41,.08); }
+    .p-row.hi:hover { background: rgba(240,180,41,.12); }
     .p-name { color: rgba(255,255,255,.85); font-size: .9375rem; font-weight: 500; flex: 1; }
-    .p-note { font-size: .8125rem; color: rgba(255,255,255,.56); margin-top: 3px; }
+    .p-row.hi .p-name { font-weight: 600; color: var(--white); }
+    .p-note { font-size: .8125rem; color: rgba(255,255,255,.5); margin-top: 3px; }
     .p-price {
       font-family: 'Fraunces', 'Fraunces-fallback', serif; font-size: 1.375rem;
       font-weight: 700; color: var(--yellow); white-space: nowrap;
@@ -439,6 +410,7 @@
 
     /* ── DOCUMENTS ── */
     #documents { background: var(--cream); }
+    #documents h2 { font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -.025em; margin-bottom: 3rem; }
     .docs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
     .doc-card {
       background: var(--white); border-radius: var(--r); padding: 2rem;
@@ -451,42 +423,40 @@
       width: 48px; height: 48px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
     }
-    .doc-ico.pdf { background: rgba(220,53,69,.09); color: #dc3545; }
+    .doc-ico.pdf { background: rgba(220,53,69,.09); color: #c0392b; }
     .doc-ico.ext { background: rgba(12,26,43,.07); color: var(--navy); }
     .doc-title { font-weight: 600; font-size: 1rem; }
     .doc-desc  { font-size: .875rem; color: var(--muted); flex: 1; }
     .doc-link  {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: .8125rem; font-weight: 600; color: var(--yellow);
+      font-size: .8125rem; font-weight: 600; color: var(--amber);
       margin-top: auto;
     }
 
     /* ── REVIEWS ── */
     #reviews { background: var(--white); }
-    .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    #reviews h2 { font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -.025em; margin-bottom: 3rem; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: #e8e3da; }
     .rev-card {
-      background: var(--cream); border-radius: var(--r);
-      padding: 2rem; border: 1px solid #ede8e0; position: relative;
+      background: var(--cream); padding: 2.5rem;
     }
-    .rev-quote {
-      font-family: 'Fraunces', 'Fraunces-fallback', serif; font-size: 3.5rem; line-height: 1;
-      color: var(--yellow); opacity: .35; position: absolute;
-      top: 1rem; left: 1.5rem; user-select: none;
+    .rev-text {
+      font-size: 1rem; color: #3a4557; line-height: 1.85;
+      margin-bottom: 1.75rem;
+      font-style: italic;
     }
-    .rev-text  { font-size: .9375rem; color: #4a556a; line-height: 1.8; padding-top: 1.75rem; margin-bottom: 1.5rem; }
-    .rev-auth  { display: flex; align-items: center; gap: .875rem; }
+    .rev-auth  { display: flex; align-items: center; gap: .75rem; }
     .rev-ava   {
-      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
       background: var(--navy); display: flex; align-items: center; justify-content: center;
-      font-family: 'Fraunces', 'Fraunces-fallback', serif; font-size: .8125rem; font-weight: 700; color: var(--yellow);
+      font-family: 'Fraunces', 'Fraunces-fallback', serif; font-size: .75rem; font-weight: 700; color: var(--yellow);
     }
-    .rev-name  { font-weight: 600; font-size: .9375rem; }
-    .rev-stars { color: var(--yellow); font-size: .75rem; margin-top: 2px; letter-spacing: .05em; }
+    .rev-name  { font-weight: 600; font-size: .875rem; }
+    .rev-meta  { font-size: .75rem; color: var(--muted); margin-top: 1px; }
 
     /* ── CONTACT ── */
     #contact { background: var(--navy-deep); }
-    #contact .label { color: var(--yellow); }
-    #contact .sec-title { color: var(--white); }
+    #contact h2 { color: var(--white); font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -.025em; margin-bottom: 3rem; }
 
     .contact-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
@@ -555,23 +525,26 @@
     @media (max-width: 900px) {
       .about-grid    { grid-template-columns: 1fr; gap: 3rem; }
       .about-visual  { max-width: 380px; }
-      .services-grid { grid-template-columns: 1fr; }
       .reviews-grid  { grid-template-columns: 1fr; }
       .contact-grid  { grid-template-columns: 1fr; gap: 2.5rem; }
       .docs-grid     { grid-template-columns: 1fr; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .services-header p { text-align: left; }
+      .svc-row { grid-template-columns: 2.5rem 1fr; }
+      .svc-tag { display: none; }
     }
     @media (max-width: 768px) {
       .nav-links  { display: none; }
       .hamburger  { display: flex; }
       section { padding: 4rem 0; }
       .hero-inner { padding: 7.5rem 1.5rem 3.5rem; }
-      .hero-stats { gap: 2rem; margin-top: 3.5rem; }
+      .hero-facts { gap: 2rem; margin-top: 3rem; }
       .p-row { padding: 1rem 1.25rem; }
+      .svc-row:hover { margin: 0; padding: 2rem 0; background: transparent; }
     }
     @media (max-width: 480px) {
       .hero-ctas { flex-direction: column; }
       .btn { justify-content: center; }
-      .services-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -582,7 +555,7 @@
     <a href="#hero" class="nav-logo">Autoškola <span>Šťastný</span></a>
     <ul class="nav-links">
       <li><a href="#about">O mně</a></li>
-      <li><a href="#services">Služby</a></li>
+      <li><a href="#services">Výcvik</a></li>
       <li><a href="#pricing">Ceník</a></li>
       <li><a href="#documents">Dokumenty</a></li>
       <li><a href="#reviews">Reference</a></li>
@@ -597,7 +570,7 @@
 <div class="nav-mobile" id="mob" role="dialog" aria-modal="true" aria-label="Navigace">
   <button class="nav-mobile-close" id="mobClose" aria-label="Zavřít menu">✕</button>
   <a href="#about"     class="mlink">O mně</a>
-  <a href="#services"  class="mlink">Služby</a>
+  <a href="#services"  class="mlink">Výcvik</a>
   <a href="#pricing"   class="mlink">Ceník</a>
   <a href="#documents" class="mlink">Dokumenty</a>
   <a href="#reviews"   class="mlink">Reference</a>
@@ -605,6 +578,8 @@
 </div>
 
 <main>
+
+<!-- HERO -->
 <section id="hero">
   <div class="hero-stripes" aria-hidden="true"></div>
   <div class="hero-glow"    aria-hidden="true"></div>
@@ -631,28 +606,29 @@
         Nezávazná konzultace
       </a>
       <a href="#pricing" class="btn btn-outline">
-        Zobrazit ceník
-        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 9l-7 7-7-7"/></svg>
+        Ceník
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 9l-7 7-7-7"/></svg>
       </a>
     </div>
 
-    <div class="hero-stats" aria-label="Přehled autoškoly">
-      <div>
-        <div class="stat-val">3</div>
-        <div class="stat-lab">roky praxe instruktora</div>
+    <div class="hero-facts" aria-label="Přehled autoškoly">
+      <div class="fact">
+        <span class="fact-val">3</span>
+        <span class="fact-lab">roky praxe</span>
       </div>
-      <div>
-        <div class="stat-val">4</div>
-        <div class="stat-lab">druhy výcviku</div>
+      <div class="fact">
+        <span class="fact-val">4</span>
+        <span class="fact-lab">druhy výcviku</span>
       </div>
-      <div>
-        <div class="stat-val">100%</div>
-        <div class="stat-lab">individuální přístup</div>
+      <div class="fact">
+        <span class="fact-val">100%</span>
+        <span class="fact-lab">individuální přístup</span>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
   <div class="container">
     <div class="about-grid">
@@ -672,40 +648,38 @@
       </div>
 
       <div class="about-copy reveal d1">
-        <span class="label">O instruktorovi</span>
-        <h2>Váš průvodce<br>od A do&nbsp;Áčka</h2>
+        <h2>Váš průvodce<br>od prvního rozjezdu.</h2>
         <p>
-          Vítejte v autoškole, kde vás provedu řízením od prvního rozjezdu až
-          ke zkouškám. Jsem instruktor, který se vám bude věnovat po celou dobu
-          výuky. Učím trpělivě, srozumitelně a bez zbytečného stresu. Každý žák
-          je jiný, proto přizpůsobuji výuku vašemu tempu i zkušenostem. Mým cílem
-          není jen to, abyste složili zkoušky, ale abyste se za volantem cítili
-          jistě a bezpečně i v běžném provozu.
+          Jsem instruktor, který se vám bude věnovat po celou dobu výuky.
+          Učím trpělivě, srozumitelně a bez zbytečného stresu. Každý žák
+          je jiný – proto přizpůsobuji výuku vašemu tempu i zkušenostem.
+          Mým cílem není jen to, abyste složili zkoušky, ale abyste se
+          za volantem cítili jistě i v běžném provozu.
         </p>
         <ul class="features">
           <li class="feature">
             <span class="feat-ico" aria-hidden="true">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
             </span>
             Individuální přístup ke každému žákovi
           </li>
           <li class="feature">
             <span class="feat-ico" aria-hidden="true">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
             </span>
             Výuka přizpůsobená vašemu tempu a zkušenostem
           </li>
           <li class="feature">
             <span class="feat-ico" aria-hidden="true">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
             </span>
             Cíl: jistota za volantem v běžném provozu
           </li>
           <li class="feature">
             <span class="feat-ico" aria-hidden="true">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
             </span>
-            Zkušenosti z Jihlavy, nyní ve vašem městě
+            Zkušenosti z Jihlavy, nyní v Humpolci
           </li>
         </ul>
       </div>
@@ -714,72 +688,62 @@
   </div>
 </section>
 
+<!-- SERVICES -->
 <section id="services">
   <div class="container">
-    <div class="sec-hdr">
-      <span class="label">Co nabízím</span>
-      <h2 class="sec-title">Služby autoškoly</h2>
-      <p class="sec-desc">Komplexní výcvik pro různé potřeby – od prvního řidičáku po zdokonalení zkušeného řidiče.</p>
+    <div class="services-header">
+      <h2 class="reveal">Co nabízím</h2>
+      <p class="reveal d1">Výcvik pro různé potřeby – od prvního řidičáku po zdokonalení zkušeného řidiče.</p>
     </div>
 
-    <div class="services-grid">
+    <div class="svc-list">
 
-      <div class="svc-card reveal">
-        <div class="svc-ico" aria-hidden="true">
-          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path d="M5 17H3a1 1 0 01-1-1v-5l2-5h14l2 5v5a1 1 0 01-1 1h-2"/>
-            <circle cx="7.5" cy="17" r="2.5"/>
-            <circle cx="16.5" cy="17" r="2.5"/>
-          </svg>
+      <div class="svc-row reveal">
+        <span class="svc-num">01</span>
+        <div class="svc-body">
+          <h3>Výuka a výcvik skupiny B</h3>
+          <p>Kompletní příprava na řidičský průkaz skupiny B – teorie, předpisy, první jízda až po složení zkoušek. Výuka plně na míru vašemu tempu.</p>
         </div>
-        <h3>Výuka a výcvik skupiny B</h3>
-        <p>Kompletní příprava na řidičský průkaz skupiny B – teorie, předpisy, první jízda až po složení zkoušek. Výuka plně na míru vašemu tempu.</p>
+        <span class="svc-tag">Skupin B</span>
       </div>
 
-      <div class="svc-card reveal d1">
-        <div class="svc-ico" aria-hidden="true">
-          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+      <div class="svc-row reveal d1">
+        <span class="svc-num">02</span>
+        <div class="svc-body">
+          <h3>Zkoušky k vrácení řidičského průkazu</h3>
+          <p>Odborná příprava na opravné zkoušky pro řidiče, kteří přišli o průkaz. Výcvik zaměřený přesně na to, co potřebujete složit.</p>
         </div>
-        <h3>Zkoušky k vrácení řidičského průkazu</h3>
-        <p>Odborná příprava na opravné zkoušky pro řidiče, kteří přišli o průkaz. Výcvik zaměřený přesně na to, co potřebujete složit.</p>
+        <span class="svc-tag">Opravná zkouška</span>
       </div>
 
-      <div class="svc-card reveal d2">
-        <div class="svc-ico" aria-hidden="true">
-          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path d="M1 4v6h6M23 20v-6h-6"/>
-            <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/>
-          </svg>
+      <div class="svc-row reveal d2">
+        <span class="svc-num">03</span>
+        <div class="svc-body">
+          <h3>Kondiční jízdy</h3>
+          <p>Zdokonalení dovedností pro stávající řidiče. Ideální po dlouhé pauze, při přechodu na jiné vozidlo nebo pro získání sebejistoty.</p>
         </div>
-        <h3>Kondiční jízdy</h3>
-        <p>Zdokonalení dovedností pro stávající řidiče. Ideální po dlouhé pauze, při přechodu na jiné vozidlo nebo pro získání sebejistoty.</p>
+        <span class="svc-tag">Kondiční</span>
       </div>
 
-      <div class="svc-card reveal d3">
-        <div class="svc-ico" aria-hidden="true">
-          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-          </svg>
+      <div class="svc-row reveal d3">
+        <span class="svc-num">04</span>
+        <div class="svc-body">
+          <h3>Školení začínajících řidičů</h3>
+          <p>Povinný program pro řidiče, kteří v prvních 2 letech získali 6 bodů za přestupek. Splnění zákonné povinnosti bez stresu a s jasným výkladem.</p>
         </div>
-        <h3>Školení začínajících řidičů</h3>
-        <p>Povinný program pro řidiče, kteří v prvních 2 letech získali 6 bodů za přestupek. Splnění zákonné povinnosti bez stresu a s jasným výkladem.</p>
+        <span class="svc-tag">Povinné školení</span>
       </div>
 
     </div>
   </div>
 </section>
 
+<!-- PRICING -->
 <section id="pricing">
   <div class="container">
-    <div class="sec-hdr">
-      <span class="label">Transparentní ceny</span>
-      <h2 class="sec-title">Ceník</h2>
-      <p class="sec-desc">Všechny ceny jsou uvedeny včetně DPH. Žádné skryté poplatky.</p>
-    </div>
+    <h2 class="reveal">Ceník</h2>
 
-    <div class="p-table reveal" role="table" aria-label="Ceník autoškoly">
+    <div class="p-table reveal d1" role="table" aria-label="Ceník autoškoly">
 
       <div class="p-row hi" role="row">
         <div role="cell">
@@ -823,7 +787,7 @@
 
     </div>
 
-    <div class="p-payment reveal d1" aria-label="Způsob platby">
+    <div class="p-payment reveal d2" aria-label="Způsob platby">
       <div class="p-payment-ico" aria-hidden="true">
         <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
           <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
@@ -838,13 +802,10 @@
   </div>
 </section>
 
+<!-- DOCUMENTS -->
 <section id="documents">
   <div class="container">
-    <div class="sec-hdr">
-      <span class="label">Ke stažení</span>
-      <h2 class="sec-title">Dokumenty</h2>
-      <p class="sec-desc">Potřebné formuláře a testy pro zahájení výcviku.</p>
-    </div>
+    <h2 class="reveal">Dokumenty</h2>
 
     <div class="docs-grid">
 
@@ -894,77 +855,69 @@
   </div>
 </section>
 
+<!-- REVIEWS -->
 <section id="reviews">
   <div class="container">
-    <div class="sec-hdr">
-      <span class="label">Spokojení absolventi</span>
-      <h2 class="sec-title">Reference</h2>
+    <h2 class="reveal">Reference</h2>
+  </div>
+
+  <div class="reviews-grid reveal d1">
+
+    <div class="rev-card">
+      <p class="rev-text">„Instruktor byl velmi trpělivý a vždy ochotně odpovídal na mé dotazy. Díky jeho přístupu jsem se rychle naučil jezdit a úspěšně složil zkoušky."</p>
+      <div class="rev-auth">
+        <div class="rev-ava" aria-hidden="true">JM</div>
+        <div>
+          <div class="rev-name">Jan Marek</div>
+          <div class="rev-meta">Absolvent kurzu B</div>
+        </div>
+      </div>
     </div>
 
-    <div class="reviews-grid">
-
-      <div class="rev-card reveal">
-        <div class="rev-quote" aria-hidden="true">"</div>
-        <p class="rev-text">Jsem velmi spokojený s výcvikem v autoškole v Humpolci. Instruktor byl velmi trpělivý a vždy ochotně odpovídal na mé dotazy. Díky jeho přístupu jsem se rychle naučil jezdit a úspěšně složil zkoušky.</p>
-        <div class="rev-auth">
-          <div class="rev-ava" aria-hidden="true">JM</div>
-          <div>
-            <div class="rev-name">Jan Marek</div>
-            <div class="rev-stars" aria-label="5 hvězd z 5">★★★★★</div>
-          </div>
+    <div class="rev-card">
+      <p class="rev-text">„Instruktor je zkušený a vždy poradí, jak si zlepšit techniku řízení. Jsem rád, že jsem si vybral právě tuto autoškolu."</p>
+      <div class="rev-auth">
+        <div class="rev-ava" aria-hidden="true">PS</div>
+        <div>
+          <div class="rev-name">Petr Svoboda</div>
+          <div class="rev-meta">Kondiční jízdy</div>
         </div>
       </div>
-
-      <div class="rev-card reveal d1">
-        <div class="rev-quote" aria-hidden="true">"</div>
-        <p class="rev-text">Autoškola v Humpolci je skvělá volba pro každého, kdo se chce naučit řídit. Instruktor je zkušený a vždy vám poradí, jak si zlepšit techniku řízení. Jsem rád, že jsem si vybral právě tuto autoškolu.</p>
-        <div class="rev-auth">
-          <div class="rev-ava" aria-hidden="true">PS</div>
-          <div>
-            <div class="rev-name">Petr Svoboda</div>
-            <div class="rev-stars" aria-label="5 hvězd z 5">★★★★★</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="rev-card reveal d2">
-        <div class="rev-quote" aria-hidden="true">"</div>
-        <p class="rev-text">Výborná autoškola! Instruktor byl velmi trpělivý a vždy se věnoval individuálně každému žákovi. Díky němu jsem úspěšně složila zkoušku a teď už se s jistotou pohybuji na silnicích.</p>
-        <div class="rev-auth">
-          <div class="rev-ava" aria-hidden="true">LS</div>
-          <div>
-            <div class="rev-name">Lucie Sladěná</div>
-            <div class="rev-stars" aria-label="5 hvězd z 5">★★★★★</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="rev-card reveal d3">
-        <div class="rev-quote" aria-hidden="true">"</div>
-        <p class="rev-text">Autoškola v Humpolci je skvělá volba pro každého, kdo chce získat řidičský průkaz rychle a bez stresu. Navíc jsou ceny velmi příznivé.</p>
-        <div class="rev-auth">
-          <div class="rev-ava" aria-hidden="true">JD</div>
-          <div>
-            <div class="rev-name">Jaroslav Dvořák</div>
-            <div class="rev-stars" aria-label="5 hvězd z 5">★★★★★</div>
-          </div>
-        </div>
-      </div>
-
     </div>
+
+    <div class="rev-card">
+      <p class="rev-text">„Výborná autoškola! Díky trpělivému přístupu instruktora jsem úspěšně složila zkoušku a teď se s jistotou pohybuji na silnicích."</p>
+      <div class="rev-auth">
+        <div class="rev-ava" aria-hidden="true">LS</div>
+        <div>
+          <div class="rev-name">Lucie Sladěná</div>
+          <div class="rev-meta">Absolventka kurzu B</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev-card">
+      <p class="rev-text">„Skvělá volba pro každého, kdo chce získat řidičský průkaz rychle a bez stresu. Ceny jsou navíc velmi příznivé."</p>
+      <div class="rev-auth">
+        <div class="rev-ava" aria-hidden="true">JD</div>
+        <div>
+          <div class="rev-name">Jaroslav Dvořák</div>
+          <div class="rev-meta">Školení začínajících řidičů</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
   <div class="container">
-    <div class="sec-hdr">
-      <span class="label">Pojďme se spojit</span>
-      <h2 class="sec-title">Kontakt</h2>
-    </div>
+    <h2 class="reveal">Kontakt</h2>
 
     <div class="contact-grid">
 
-      <form class="c-form reveal" action="mailto:stastny.post@seznam.cz" method="post" enctype="text/plain" aria-label="Kontaktní formulář">
+      <form class="c-form reveal d1" action="mailto:stastny.post@seznam.cz" method="post" enctype="text/plain" aria-label="Kontaktní formulář">
         <div class="fg">
           <label for="cn">Jméno a příjmení</label>
           <input type="text" id="cn" name="jmeno" placeholder="Vaše celé jméno" required autocomplete="name">
@@ -975,7 +928,7 @@
         </div>
         <div class="fg">
           <label for="cm">Zpráva</label>
-          <textarea id="cm" name="zprava" placeholder="Napište nám dotaz nebo zájem o výcvik…" required></textarea>
+          <textarea id="cm" name="zprava" placeholder="Dotaz nebo zájem o výcvik…" required></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="align-self:flex-start">
           <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -983,13 +936,11 @@
         </button>
       </form>
 
-      <div class="c-info reveal d1">
+      <div class="c-info reveal d2">
 
         <div class="c-detail">
           <div class="c-detail-ico" aria-hidden="true">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-            </svg>
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
           </div>
           <div>
             <div class="c-detail-lbl">Telefon</div>
@@ -999,9 +950,7 @@
 
         <div class="c-detail">
           <div class="c-detail-ico" aria-hidden="true">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           </div>
           <div>
             <div class="c-detail-lbl">E-mail</div>
@@ -1011,9 +960,7 @@
 
         <div class="c-detail">
           <div class="c-detail-ico" aria-hidden="true">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
-            </svg>
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
           <div>
             <div class="c-detail-lbl">Adresa</div>
@@ -1044,7 +991,7 @@
     <nav aria-label="Patičková navigace">
       <ul class="foot-nav">
         <li><a href="#about">O mně</a></li>
-        <li><a href="#services">Služby</a></li>
+        <li><a href="#services">Výcvik</a></li>
         <li><a href="#pricing">Ceník</a></li>
         <li><a href="#contact">Kontakt</a></li>
       </ul>
@@ -1073,23 +1020,16 @@
   document.querySelectorAll('.mlink').forEach(function (a) {
     a.addEventListener('click', closeMenu);
   });
-  mob.addEventListener('click', function (e) {
-    if (e.target === mob) closeMenu();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeMenu();
-  });
+  mob.addEventListener('click', function (e) { if (e.target === mob) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('visible'); });
